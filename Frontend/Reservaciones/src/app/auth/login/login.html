@@ -1,0 +1,35 @@
+<div class="container mb-3">
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+      <div class="card border-primary">
+        <div class="card-header text-center text-primary">
+          <h2 class="card-title">Iniciar sesión</h2>
+        </div>
+        <div class="card-body text-start text-dark">
+          <form (ngSubmit)="iniciarSesion()">
+            <div class="mb-3">
+              <label for="username" class="form-label">Usuario</label>
+              <input type="text" id="username" name="username" class="form-control"
+                [ngModel]="username()" (ngModelChange)="username.set($event)" autocomplete="username" required />
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label">Contraseña</label>
+              <input type="password" id="password" name="password" class="form-control"
+                [ngModel]="password()" (ngModelChange)="password.set($event)" autocomplete="current-password" required />
+            </div>
+            <button type="submit" class="btn btn-outline-primary" [disabled]="cargando()">
+              {{ cargando() ? 'Validando...' : 'Entrar' }}
+            </button>
+          </form>
+
+          <hr />
+          <p class="text-muted small mb-1">Usuarios de prueba:</p>
+          <ul class="text-muted small mb-0">
+            <li>admin / ipn2026 (administrador)</li>
+            <li>huesped / escom2026 (usuario)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

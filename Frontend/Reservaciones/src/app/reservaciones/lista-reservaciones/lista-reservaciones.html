@@ -1,0 +1,69 @@
+<div class="container mb-3">
+  <div class="card border-primary">
+    <div class="card-header text-center text-primary">
+      <h2 class="card-title">{{ titulo }}</h2>
+    </div>
+    <div class="card-body text-dark">
+      <div class="row mb-3">
+        <div class="col">
+          <select class="form-select" style="max-width: 16rem"
+            [value]="filtroEstado()" (change)="filtrar($any($event.target).value)">
+            <option value="">Todos los estados</option>
+            @for (estado of estados; track estado) {
+            <option [value]="estado">{{ estado }}</option>
+            }
+          </select>
+        </div>
+        <div class="col text-end">
+          <a routerLink="/reservaciones/nueva" class="btn btn-outline-success">Nueva reservación</a>
+        </div>
+      </div>
+
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Cuarto</th>
+            <th>Huésped</th>
+            <th>Entrada</th>
+            <th>Salida</th>
+            <th>Estado</th>
+            <th>Total</th>
+            <th>Registró</th>
+            @if (esAdmin()) {
+            <th>Acciones</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of reservaciones(); track r.id) {
+          <tr>
+            <td>{{ r.id }}</td>
+            <td>{{ r.numeroCuarto }} - {{ r.tipoCuarto }}</td>
+            <td>{{ r.nombreHuesped }}</td>
+            <td>{{ r.fechaInicio }}</td>
+            <td>{{ r.fechaFin }}</td>
+            <td>{{ r.estado }}</td>
+            <td>{{ r.precioTotal | currency }}</td>
+            <td>{{ r.usuarioRegistro }}</td>
+            @if (esAdmin()) {
+            <td>
+              <button class="btn btn-outline-primary btn-sm me-1" (click)="cambiarEstado(r)"
+                [disabled]="r.estado === 'CANCELADA'">Estado</button>
+              <button class="btn btn-outline-danger btn-sm" (click)="cancelar(r)"
+                [disabled]="r.estado === 'CANCELADA'">Cancelar</button>
+            </td>
+            }
+          </tr>
+          } @empty {
+          <tr>
+            <td [attr.colspan]="esAdmin() ? 9 : 8" class="text-center">
+              <div class="alert alert-danger" role="alert">No hay reservaciones que mostrar.</div>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

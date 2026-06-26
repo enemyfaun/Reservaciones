@@ -1,0 +1,53 @@
+<div class="container mb-3">
+  <div class="row justify-content-center">
+    <div class="col-md-7">
+      <div class="card border-success">
+        <div class="card-header text-primary text-center">
+          <h2 class="card-title">Nueva reservación</h2>
+        </div>
+        <div class="card-body text-start text-dark">
+          <form (ngSubmit)="registrar()">
+            <div class="mb-3">
+              <label for="cuarto" class="form-label">Cuarto</label>
+              <select id="cuarto" name="cuarto" class="form-select" required
+                [ngModel]="reservacion().cuartoId" (ngModelChange)="reservacion().cuartoId = $event">
+                <option [ngValue]="null" disabled>Selecciona un cuarto disponible...</option>
+                @for (cuarto of cuartos(); track cuarto.id) {
+                <option [ngValue]="cuarto.id">
+                  {{ cuarto.numero }} - {{ cuarto.tipo }} ({{ cuarto.precio | currency }}/noche)
+                </option>
+                }
+              </select>
+              @if (cuartos().length === 0) {
+              <div class="form-text text-danger">No hay cuartos disponibles por el momento.</div>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label for="huesped" class="form-label">Nombre del huésped (opcional)</label>
+              <input type="text" id="huesped" name="huesped" class="form-control" maxlength="100"
+                [ngModel]="reservacion().nombreHuesped" (ngModelChange)="reservacion().nombreHuesped = $event"
+                placeholder="Si se deja vacío, se usa tu usuario" />
+            </div>
+
+            <div class="mb-3">
+              <label for="fechaInicio" class="form-label">Fecha de entrada</label>
+              <input type="date" id="fechaInicio" name="fechaInicio" class="form-control" required
+                [ngModel]="reservacion().fechaInicio" (ngModelChange)="reservacion().fechaInicio = $event" />
+            </div>
+            <div class="mb-3">
+              <label for="fechaFin" class="form-label">Fecha de salida</label>
+              <input type="date" id="fechaFin" name="fechaFin" class="form-control" required
+                [ngModel]="reservacion().fechaFin" (ngModelChange)="reservacion().fechaFin = $event" />
+            </div>
+
+            <button type="submit" class="btn btn-outline-success me-2" [disabled]="cuartos().length === 0">
+              Reservar
+            </button>
+            <a routerLink="/reservaciones" class="btn btn-outline-secondary">Cancelar</a>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

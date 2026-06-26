@@ -1,0 +1,12 @@
+<div class="container mb-3">
+  <div class="card border-primary">
+    <div class="card-header text-center text-primary">
+      <h2 class="card-title">Bienvenido, {{ usuario()?.username }}</h2>
+    </div>
+    <div class="card-body text-center">
+      <p>Sistema de gestión de cuartos y reservaciones.</p>
+      <a routerLink="/cuartos" class="btn btn-outline-primary me-2">Cuartos</a>
+      <a routerLink="/reservaciones" class="btn btn-outline-primary">Reservaciones</a>
+    </div>
+  </div>
+</div>
